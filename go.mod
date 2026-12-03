@@ -1,38 +1,38 @@
 module github.com/metskem/panzer-plugin
 
-go 1.26.10
+go 1.26.11
 
 replace (
 	code.cloudfoundry.org/tlsconfig => code.cloudfoundry.org/tlsconfig v0.68.0
 	github.com/moby/moby => github.com/moby/moby v20.10.12+incompatible
 	github.com/vito/go-interact => github.com/vito/go-interact v1.0.0
-	golang.org/x/text => golang.org/x/text v0.42.0
+	golang.org/x/text => golang.org/x/text v0.44.0
 	gopkg.in/yaml.v2 => gopkg.in/yaml.v2 v2.4.0
 )
 
 require (
 	code.cloudfoundry.org/cli/v8 v8.19.1
-	github.com/cloudfoundry/go-cfclient/v3 v3.0.0-beta.1
+	github.com/cloudfoundry/go-cfclient/v3 v3.0.0
 	github.com/integrii/flaggy v1.8.0
 )
 
 require (
-	code.cloudfoundry.org/bytefmt v0.97.0 // indirect
-	code.cloudfoundry.org/cli-plugin-repo v0.0.0-20261023004648-7a5c02a62c39 // indirect
+	code.cloudfoundry.org/bytefmt v0.100.0 // indirect
+	code.cloudfoundry.org/cli-plugin-repo v0.0.0-20261124211754-b5f6f67bac37 // indirect
 	code.cloudfoundry.org/jsonry v1.1.4 // indirect
-	code.cloudfoundry.org/tlsconfig v0.69.0 // indirect
+	code.cloudfoundry.org/tlsconfig v0.74.0 // indirect
 	github.com/blang/semver/v4 v4.0.0 // indirect
 	github.com/bmatcuk/doublestar v1.3.4 // indirect
 	github.com/bmizerany/pat v0.0.0-20210406213842-e4b6760bdd6f // indirect
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
 	github.com/cloudfoundry/bosh-cli v6.4.1+incompatible // indirect
-	github.com/cloudfoundry/bosh-utils v0.0.671 // indirect
+	github.com/cloudfoundry/bosh-utils v0.0.678 // indirect
 	github.com/codegangsta/inject v0.0.0-20150114235600-33e0aa1cb7c0 // indirect
 	github.com/cppforlife/go-patch v0.2.0 // indirect
 	github.com/fatih/color v1.19.0 // indirect
 	github.com/fsnotify/fsnotify v1.10.1 // indirect
 	github.com/go-martini/martini v0.0.0-20170121215854-22fa46961aab // indirect
-	github.com/golang-jwt/jwt/v5 v5.3.1 // indirect
+	github.com/golang-jwt/jwt/v5 v5.4.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/jessevdk/go-flags v1.6.1 // indirect
 	github.com/kr/pretty v0.3.1 // indirect
@@ -49,14 +49,14 @@ require (
 	github.com/stretchr/testify v1.12.1 // indirect
 	github.com/vito/go-interact v1.0.2 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
-	golang.org/x/crypto v0.58.0 // indirect
-	golang.org/x/oauth2 v0.37.0 // indirect
-	golang.org/x/sys v0.49.0 // indirect
-	golang.org/x/term v0.47.0 // indirect
-	golang.org/x/text v0.43.0 // indirect
-	google.golang.org/genproto/googleapis/api v0.0.0-20261104224025-d1e00e9f33ab // indirect
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261026165753-2ffab32bce7e // indirect
-	google.golang.org/grpc v1.86.0-dev // indirect
+	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/oauth2 v0.38.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/term v0.48.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
+	google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972 // indirect
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 // indirect
+	google.golang.org/grpc v1.87.0-dev // indirect
 	gopkg.in/cheggaaa/pb.v1 v1.0.28 // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 )

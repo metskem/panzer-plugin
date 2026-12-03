@@ -90,7 +90,7 @@ const (
 var DefaultColumns = []string{colAppName, colState, colMemory, colDisk, colUpdated, colHealthCheck, colInstances, colHost, colProcState, colUptime, colCpu, colMemUsed}
 var ValidColumns = []string{colAppName, colState, colMemory, colLogRate, colDisk, colType, colInstances, colHost, colCpu, colMemUsed, colDiskUsed, colLogRateUsed, colCreated, colUpdated, colBuildpacks, colBuildpacksVersion, colStackApp, colStackDroplet, colDropletLastUpdated, colHealthCheck, colHealthCheckInvocationTimeout, colHealthCheckTimeout, colGuid, colProcState, colProcType, colUptime, colInstancePorts, colIsoSeg}
 var InstanceLevelColumns = []string{colHost, colCpu, colMemUsed, colDiskUsed, colLogRateUsed, colProcState, colProcType, colUptime, colInstancePorts, colIsoSeg}
-var DropletColumns = []string{colStackDroplet, colDropletLastUpdated}
+var DropletColumns = []string{colBuildpacksVersion, colStackDroplet, colDropletLastUpdated}
 
 /** listApps - The main function to produce the response. */
 func listApps(cliConnection plugin.CliConnection) {
@@ -492,8 +492,8 @@ func getColValue(process *resource.Process, colName string) string {
 			}
 			return "<DOCKER>"
 		case colBuildpacksVersion:
-			if dropletData[process.Relationships.App.Data.GUID] != nil && dropletData[process.Relationships.App.Data.GUID].Buildpacks != nil {
-				return dropletData[process.Relationships.App.Data.GUID].Buildpacks[0].Version
+			if droplet := dropletData[process.Relationships.App.Data.GUID]; droplet != nil && len(droplet.Buildpacks) > 0 {
+				return droplet.Buildpacks[0].Version
 			}
 			return "-"
 		case colStackApp:
