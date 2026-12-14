@@ -90,7 +90,7 @@ const (
 var DefaultColumns = []string{colAppName, colState, colMemory, colDisk, colUpdated, colHealthCheck, colInstances, colHost, colProcState, colUptime, colCpu, colMemUsed}
 var ValidColumns = []string{colAppName, colState, colMemory, colLogRate, colDisk, colType, colInstances, colHost, colCpu, colMemUsed, colDiskUsed, colLogRateUsed, colCreated, colUpdated, colBuildpacks, colBuildpacksVersion, colStackApp, colStackDroplet, colDropletLastUpdated, colHealthCheck, colHealthCheckInvocationTimeout, colHealthCheckTimeout, colGuid, colProcState, colProcType, colUptime, colInstancePorts, colIsoSeg}
 var InstanceLevelColumns = []string{colHost, colCpu, colMemUsed, colDiskUsed, colLogRateUsed, colProcState, colProcType, colUptime, colInstancePorts, colIsoSeg}
-var DropletColumns = []string{colBuildpacksVersion, colStackDroplet, colDropletLastUpdated}
+var DropletColumns = []string{colBuildpacks, colBuildpacksVersion, colStackDroplet, colDropletLastUpdated}
 
 /** listApps - The main function to produce the response. */
 func listApps(cliConnection plugin.CliConnection) {
@@ -487,10 +487,26 @@ func getColValue(process *resource.Process, colName string) string {
 		case colUpdated:
 			return appData[process.Relationships.App.Data.GUID].UpdatedAt.Format(time.RFC3339)
 		case colBuildpacks:
-			if actualType, ok := appData[process.Relationships.App.Data.GUID].Lifecycle.Data.(*resource.BuildpackLifecycle); ok {
+			actualType, ok := appData[process.Relationships.App.Data.GUID].Lifecycle.Data.(*resource.BuildpackLifecycle)
+			if !ok {
+				return "<DOCKER>"
+			}
+			if len(actualType.Buildpacks) > 0 {
 				return strings.Join(actualType.Buildpacks, ",")
 			}
-			return "<DOCKER>"
+			// no buildpacks explicitly configured (auto-detected), use the buildpacks detected during staging
+			if droplet := dropletData[process.Relationships.App.Data.GUID]; droplet != nil && len(droplet.Buildpacks) > 0 {
+				var names []string
+				for _, bp := range droplet.Buildpacks {
+					if bp.Name != "" {
+						names = append(names, bp.Name)
+					} else {
+						names = append(names, bp.BuildpackName)
+					}
+				}
+				return strings.Join(names, ",")
+			}
+			return "-"
 		case colBuildpacksVersion:
 			if droplet := dropletData[process.Relationships.App.Data.GUID]; droplet != nil && len(droplet.Buildpacks) > 0 {
 				return droplet.Buildpacks[0].Version
