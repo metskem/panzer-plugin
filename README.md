@@ -18,7 +18,7 @@ The following column names are supported (case sensitive):
 Mind that there are application related columns and application instance (process) related columns.  
 From the above set of columns, the following are process-related: 
 
-**Host, Cpu%, MemUsed, LogUsed, ProcState, Uptime, InstancePorts**.  
+**Host, Cpu%, MemUsed, LogRateUsed, ProcState, Uptime, InstancePorts**.  
 
 
 If you specify one ore more of these columns, you will get data for each instance of an app. Specifying one of these columns makes the command slower, especially if the space has many apps. (one cf API call per app is required, like the regular "cf apps" command does.)
