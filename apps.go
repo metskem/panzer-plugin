@@ -85,10 +85,11 @@ const (
 	colUptime                       = "Uptime"
 	colInstancePorts                = "InstancePorts"
 	colIsoSeg                       = "IsoSeg"
+	colLabels                       = "Labels"
 )
 
 var DefaultColumns = []string{colAppName, colState, colMemory, colDisk, colUpdated, colHealthCheck, colInstances, colHost, colProcState, colUptime, colCpu, colMemUsed}
-var ValidColumns = []string{colAppName, colState, colMemory, colLogRate, colDisk, colType, colInstances, colHost, colCpu, colMemUsed, colDiskUsed, colLogRateUsed, colCreated, colUpdated, colBuildpacks, colBuildpacksVersion, colStackApp, colStackDroplet, colDropletLastUpdated, colHealthCheck, colHealthCheckInvocationTimeout, colHealthCheckTimeout, colGuid, colProcState, colProcType, colUptime, colInstancePorts, colIsoSeg}
+var ValidColumns = []string{colAppName, colState, colMemory, colLogRate, colDisk, colType, colInstances, colHost, colCpu, colMemUsed, colDiskUsed, colLogRateUsed, colCreated, colUpdated, colBuildpacks, colBuildpacksVersion, colStackApp, colStackDroplet, colDropletLastUpdated, colHealthCheck, colHealthCheckInvocationTimeout, colHealthCheckTimeout, colGuid, colProcState, colProcType, colUptime, colInstancePorts, colIsoSeg, colLabels}
 var InstanceLevelColumns = []string{colHost, colCpu, colMemUsed, colDiskUsed, colLogRateUsed, colProcState, colProcType, colUptime, colInstancePorts, colIsoSeg}
 var DropletColumns = []string{colBuildpacks, colBuildpacksVersion, colStackDroplet, colDropletLastUpdated}
 
@@ -549,6 +550,20 @@ func getColValue(process *resource.Process, colName string) string {
 				tmoutStr = fmt.Sprintf("%v", process.HealthCheck.Data.Timeout)
 			}
 			return tmoutStr
+		case colLabels:
+			if metadata := appData[process.Relationships.App.Data.GUID].Metadata; metadata != nil && len(metadata.Labels) > 0 {
+				var labels []string
+				for key, value := range metadata.Labels {
+					if value != nil {
+						labels = append(labels, fmt.Sprintf("%s=%s", key, *value))
+					} else {
+						labels = append(labels, key)
+					}
+				}
+				sort.Strings(labels)
+				return strings.Join(labels, ",")
+			}
+			return "-"
 		}
 	}
 	return strings.TrimRight(column, "\n")
