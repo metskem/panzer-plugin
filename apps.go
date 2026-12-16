@@ -495,7 +495,7 @@ func getColValue(process *resource.Process, colName string) string {
 			if len(actualType.Buildpacks) > 0 {
 				var names []string
 				for _, bp := range actualType.Buildpacks {
-					names = append(names, strings.TrimSuffix(bp, "_buildpack"))
+					names = append(names, strings.ReplaceAll(bp, "_buildpack", ""))
 				}
 				return strings.Join(names, ",")
 			}
@@ -507,7 +507,7 @@ func getColValue(process *resource.Process, colName string) string {
 					if name == "" {
 						name = bp.BuildpackName
 					}
-					names = append(names, strings.TrimSuffix(name, "_buildpack"))
+					names = append(names, strings.ReplaceAll(name, "_buildpack", ""))
 				}
 				return strings.Join(names, ",")
 			}
