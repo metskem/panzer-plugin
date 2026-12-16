@@ -18,7 +18,7 @@ import (
 	"github.com/cloudfoundry/go-cfclient/v3/client"
 	"github.com/cloudfoundry/go-cfclient/v3/resource"
 	"github.com/integrii/flaggy"
-	"github.com/metskem/panzer-plugin/conf"
+	"github.com/rabobank/panzer-plugin/conf"
 )
 
 var (

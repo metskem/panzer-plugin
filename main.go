@@ -10,9 +10,9 @@ import (
 	"code.cloudfoundry.org/cli/v8/util/configv3"
 	"github.com/cloudfoundry/go-cfclient/v3/client"
 	"github.com/cloudfoundry/go-cfclient/v3/config"
-	"github.com/metskem/panzer-plugin/conf"
-	"github.com/metskem/panzer-plugin/event"
-	"github.com/metskem/panzer-plugin/version"
+	"github.com/rabobank/panzer-plugin/conf"
+	"github.com/rabobank/panzer-plugin/event"
+	"github.com/rabobank/panzer-plugin/version"
 )
 
 const (

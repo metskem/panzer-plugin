@@ -1,4 +1,4 @@
-module github.com/metskem/panzer-plugin
+module github.com/rabobank/panzer-plugin
 
 go 1.27.3
 

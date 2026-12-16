@@ -9,7 +9,7 @@ import (
 	"code.cloudfoundry.org/cli/v8/plugin"
 	"github.com/cloudfoundry/go-cfclient/v3/client"
 	"github.com/integrii/flaggy"
-	"github.com/metskem/panzer-plugin/conf"
+	"github.com/rabobank/panzer-plugin/conf"
 )
 
 var colNames = []string{"hostname", "domain", "org", "space", "bound apps"}
