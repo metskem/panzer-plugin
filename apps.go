@@ -493,17 +493,21 @@ func getColValue(process *resource.Process, colName string) string {
 				return "<DOCKER>"
 			}
 			if len(actualType.Buildpacks) > 0 {
-				return strings.Join(actualType.Buildpacks, ",")
+				var names []string
+				for _, bp := range actualType.Buildpacks {
+					names = append(names, strings.TrimSuffix(bp, "_buildpack"))
+				}
+				return strings.Join(names, ",")
 			}
 			// no buildpacks explicitly configured (auto-detected), use the buildpacks detected during staging
 			if droplet := dropletData[process.Relationships.App.Data.GUID]; droplet != nil && len(droplet.Buildpacks) > 0 {
 				var names []string
 				for _, bp := range droplet.Buildpacks {
-					if bp.Name != "" {
-						names = append(names, bp.Name)
-					} else {
-						names = append(names, bp.BuildpackName)
+					name := bp.Name
+					if name == "" {
+						name = bp.BuildpackName
 					}
+					names = append(names, strings.TrimSuffix(name, "_buildpack"))
 				}
 				return strings.Join(names, ",")
 			}
