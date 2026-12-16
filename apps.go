@@ -509,7 +509,15 @@ func getColValue(process *resource.Process, colName string) string {
 			return "-"
 		case colBuildpacksVersion:
 			if droplet := dropletData[process.Relationships.App.Data.GUID]; droplet != nil && len(droplet.Buildpacks) > 0 {
-				return droplet.Buildpacks[0].Version
+				var versions []string
+				for _, bp := range droplet.Buildpacks {
+					if bp.Version == "" {
+						versions = append(versions, "-")
+					} else {
+						versions = append(versions, bp.Version)
+					}
+				}
+				return strings.Join(versions, ",")
 			}
 			return "-"
 		case colStackApp:
